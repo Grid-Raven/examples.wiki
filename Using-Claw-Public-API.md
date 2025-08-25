@@ -87,7 +87,7 @@ else:
 
 ```
 
-## Error Handling
+### Error Handling
 
 Errors return a JSON object with:
 
