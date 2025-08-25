@@ -87,7 +87,7 @@ else:
 
 ```
 
-### Error Handling
+**Error Handling**
 
 Errors return a JSON object with:
 
@@ -332,8 +332,8 @@ This implementation can be used as follows
 line_data = get_all_lines()
 
 # Get Line Rating example
-line_id = "L001"                                             # Single ID as string
-line_id = ["L001", "L002"]                                   # Or list of ID-s
+line_id = "ID1"                                              # Single ID as string
+line_id = ["ID1", "ID2"]                                     # Or list of ID-s
 line_id = line_data.query("status == 'active'").id.to_list() # Or all "active" Lines
 line_id = line_data.id.to_list()                             # Or all Lines
 
