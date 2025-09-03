@@ -561,7 +561,7 @@ if __name__ == "__main__":
 
 ## OpenAPI Specification
 
-[gridraven-public-api.yaml](Using%20Public%20API%2025455105210680039d58d0992dad7768/gridraven-public-api.yaml)
+[gridraven-public-api.yaml](http://claw.gridraven.com/api/public/openapi)
 
 The OpenAPI Specifications provide a formal standard for describing HTTP APIs, allowing clients to inspect the endpoints and generate API clients using tools.
 
