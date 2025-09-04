@@ -22,19 +22,29 @@ You’ll need an **ID Token** for authentication. Contact GridRaven to obtain on
 
 ## Authentication
 
-Uses Google json auth key. Example in Python:
+Use token in header (Reccomended). You can get the token in Claw UI under [API tab](https://dev-claw.gridraven.com/claw-api) or under Organization
+
+```python
+from requests import Session
+
+
+# This object should be re-used in queries below
+session = Session()
+session.headers = {"Authorization": f"Bearer {CLAW_KEY}"}
+```
+
+
+Uses Google json auth key. (Deprecasted):
 
 ```python
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 
 # Key from variable
-creds = service_account.IDTokenCredentials.from_service_account_info(
-						AUTH_KEY, target_audience=CLAW_URL)
+creds = service_account.IDTokenCredentials.from_service_account_info(AUTH_KEY, target_audience=CLAW_URL)
 
 # or Key from file
-creds = service_account.IDTokenCredentials.from_service_account_file(
-            AUTH_KEY_FULL_PATH, target_audience=CLAW_URL)
+creds = service_account.IDTokenCredentials.from_service_account_file(AUTH_KEY_FULL_PATH, target_audience=CLAW_URL)
 
 # Create an authorized session that automatically handles token refresh
 # This object should be re-used
@@ -292,19 +302,15 @@ This API is straightforward to use with Python and provides valuable data for ma
 
 ```python
 # To install needed modules use:
-# python -m pip install google-auth google-auth-oauthlib --user
+# python -m pip install requests --user
 
-from google.oauth2 import service_account
-from google.auth.transport.requests import AuthorizedSession
-import json
+from requests import Session
 
-AUTH_KEY_PATH = r"claw-api.json"
+CLAW_KEY = ""
 CLAW_URL = "https://claw.gridraven.com"
 
-creds = service_account.IDTokenCredentials.from_service_account_file(
-            AUTH_KEY_PATH, target_audience=CLAW_URL)
-
-session = AuthorizedSession(creds)
+session = Session()
+session.headers = {"Authorization": f"Bearer {CLAW_KEY}"}
 
 # Get list of available Sites
 all_sites = session.get(f"{CLAW_URL}/api/public/sites").json()["items"]
@@ -353,9 +359,9 @@ forecast_data = get_weather_forecast(site_id)
 Install needed python modules
 
 ```bash
-python -m pip install pandas google-auth google-auth-oauthlib --user
+python -m pip install pandas requests --user
 
-# python -m pip: to make sure that correct python verions gets the modules
+# python -m pip: to make sure that correct python version/instance gets the modules
 # --user: to not disturb system python modules, the modules will be installed per user
 ```
 
@@ -363,31 +369,19 @@ For it to work you need this code. Set Claw key and url below.
 
 ```python
 import pandas
-from google.oauth2 import service_account
-from google.auth.transport.requests import AuthorizedSession
-import json
-import base64
 import logging
+from requests import Session
 
 logger = logging.getLogger(__name__)
 
-CLAW_KEY = "use json_token_to_base64() to convert json token to base64 string and repalce this text with the generated key"
-CLAW_URL = "https://claw.gridraven.com/api/public"
+CLAW_KEY = ""
+CLAW_URL = "https://claw.gridraven.com"
 
-if CLAW_KEY:
-    auth_key = json.loads(base64.b64decode(CLAW_KEY).decode("utf-8"))
-    creds = service_account.IDTokenCredentials.from_service_account_info(auth_key, target_audience=CLAW_URL)
 
-    # Create an authorized session that automatically handles token refresh
-    session = AuthorizedSession(creds)
+# Create reusable session object with token authentication
+session = Session()
+session.headers = {"Authorization": f"Bearer {CLAW_KEY}"}
 
-# Used to generate base64 token for CLAW_KEY
-def json_token_to_base64():
-    from pandas.io import clipboard
-    json_token = clipboard.clipboard_get()
-    base64_encoded = base64.b64encode(json_token.encode('utf-8')).decode('utf-8')
-    clipboard.clipboard_set(base64_encoded)
-    print(base64_encoded)
 
 def get_all_lines():
   
