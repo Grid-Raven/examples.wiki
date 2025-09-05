@@ -35,7 +35,7 @@ session.headers = {"Authorization": f"Bearer {CLAW_KEY}"}
 ```
 
 
-Uses Google json auth key. (Deprecasted):
+Uses Google json auth key. (Deprecated):
 
 ```python
 from google.oauth2 import service_account
