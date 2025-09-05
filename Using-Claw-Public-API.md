@@ -27,6 +27,7 @@ Use token in header (Reccomended). You can get the token in Claw UI under [API t
 ```python
 from requests import Session
 
+CLAW_KEY = "replace_with_your_api_key"
 
 # This object should be re-used in queries below
 session = Session()
